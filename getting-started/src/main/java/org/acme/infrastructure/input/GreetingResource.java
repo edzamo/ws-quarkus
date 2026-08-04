@@ -4,11 +4,11 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
 import java.util.List;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.acme.domain.Book;
 import org.acme.domain.BookRepository;
 
-import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -16,10 +16,11 @@ import jakarta.ws.rs.core.MediaType;
 
 @Path("/api")// comparate with spring boot @RestController
 @Slf4j
+@RequiredArgsConstructor
 public class GreetingResource {
 
 // comparate with spring boot @Autowired
-    private BookRepository bookRepository;
+    private final BookRepository bookRepository;
 
 
     @GET // comparate with spring boot @GetMapping

@@ -6,16 +6,18 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.acme.application.DragonBallService;
 import org.acme.domain.DragonBallCharacter;
 
 @Path("/api/dragonball")
 @Slf4j
+@RequiredArgsConstructor
 public class DragonBallController {
 
-  @Inject
-  private DragonBallService dragonBallService;
+
+  private final DragonBallService dragonBallService;
 
   @GET
   @Produces(APPLICATION_JSON)
