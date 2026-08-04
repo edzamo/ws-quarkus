@@ -1,35 +1,40 @@
-package org.acme;
+package org.acme.infrastructure.input;
+
+import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
 import java.util.List;
 
-import org.jboss.logging.Logger;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.acme.domain.Book;
+import org.acme.domain.BookRepository;
 
-import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-@Path("/api") // comparate with spring boot @RestController
+@Path("/api")// comparate with spring boot @RestController
+@Slf4j
+@RequiredArgsConstructor
 public class GreetingResource {
 
-    @Inject // comparate with spring boot @Autowired
-    private BookRepository bookRepository;
-    private static final Logger LOG = Logger.getLogger(GreetingResource.class);
+// comparate with spring boot @Autowired
+    private final BookRepository bookRepository;
 
 
     @GET // comparate with spring boot @GetMapping
-    @Produces(MediaType.TEXT_PLAIN) // comparate with spring boot @ResponseBody here could be json,text,xml etc...
+    @Produces(APPLICATION_JSON) // comparate with spring boot @ResponseBody here could be json,text,xml etc...
     @Path("/greeting") // comparate with spring boot @RequestMapping
     public String hello() {
-        return "Hello from Quarkus REST..";
+        return "Hello from Quarkus REST";
     }
 
     @GET
     @Produces(MediaType.TEXT_PLAIN)
     @Path("/books")
     public List<Book> getBooks() {
-        LOG.info("Fetching books from the database...");
+      log.info("Fetching books from the database...");
         return bookRepository.getBooksFromDatabase();
     }
 
@@ -43,5 +48,6 @@ public class GreetingResource {
                 .findFirst()
                 .orElse(null);
     }
+
 
 }
