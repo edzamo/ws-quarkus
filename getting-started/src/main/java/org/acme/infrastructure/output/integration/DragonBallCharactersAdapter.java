@@ -1,12 +1,11 @@
-package org.acme.infrastructure.output;
+package org.acme.infrastructure.output.integration;
 
 
-import jakarta.ws.rs.Path;
 import java.net.URI;
 import java.util.concurrent.TimeUnit;
 
 import lombok.extern.slf4j.Slf4j;
-import org.acme.application.DragonBallCharactersOutPort;
+import org.acme.application.port.DragonBallCharactersOutPort;
 import org.acme.domain.DragonBallCharacter;
 import org.acme.infrastructure.output.config.RestClientConfig;
 import org.eclipse.microprofile.rest.client.RestClientBuilder;
@@ -16,7 +15,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
 @Slf4j
-public class DragonBallCharactersAdapterImpl implements DragonBallCharactersOutPort {
+public class DragonBallCharactersAdapter implements DragonBallCharactersOutPort {
 
     private String apiUrl= "https://dragonball-api.com";
     private RestClientConfig restClientConfig;

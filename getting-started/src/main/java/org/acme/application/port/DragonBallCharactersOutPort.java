@@ -1,4 +1,4 @@
-package org.acme.application;
+package org.acme.application.port;
 
 import org.acme.domain.DragonBallCharacter;
 

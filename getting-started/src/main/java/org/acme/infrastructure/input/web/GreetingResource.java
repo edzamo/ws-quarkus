@@ -1,4 +1,4 @@
-package org.acme.infrastructure.input;
+package org.acme.infrastructure.input.web;
 
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 

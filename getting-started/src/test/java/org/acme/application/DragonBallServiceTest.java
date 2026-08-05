@@ -2,8 +2,9 @@ package org.acme.application;
 
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
+import org.acme.application.service.DragonBallService;
 import org.acme.domain.DragonBallCharacter;
-import org.acme.infrastructure.output.DragonBallCharactersAdapterImpl;
+import org.acme.infrastructure.output.integration.DragonBallCharactersAdapter;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -17,7 +18,7 @@ class DragonBallServiceTest {
     DragonBallService dragonBallService;
 
     @InjectMock
-    DragonBallCharactersAdapterImpl dragonBallCharactersAdapter;
+    DragonBallCharactersAdapter dragonBallCharactersAdapter;
 
     @Test
     void testGetCharacterById() {

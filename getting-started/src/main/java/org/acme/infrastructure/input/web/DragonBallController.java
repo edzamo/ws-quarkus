@@ -1,14 +1,13 @@
-package org.acme.infrastructure.input;
+package org.acme.infrastructure.input.web;
 
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
-import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.acme.application.DragonBallService;
+import org.acme.application.port.DragonBallCharactersInputPort;
 import org.acme.domain.DragonBallCharacter;
 
 @Path("/api/dragonball")
@@ -17,7 +16,7 @@ import org.acme.domain.DragonBallCharacter;
 public class DragonBallController {
 
 
-  private final DragonBallService dragonBallService;
+  private final DragonBallCharactersInputPort dragonBallService;
 
   @GET
   @Produces(APPLICATION_JSON)

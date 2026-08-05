@@ -1,4 +1,4 @@
-package org.acme.infrastructure.input;
+package org.acme.infrastructure.input.web;
 
 public record DragonBallResponse(
     int id,

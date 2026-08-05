@@ -5,15 +5,16 @@ import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import org.acme.domain.DragonBallCharacter;
 import org.acme.infrastructure.output.config.RestClientConfig;
+import org.acme.infrastructure.output.integration.DragonBallCharactersAdapter;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 @QuarkusTest
-class DragonBallCharactersAdapterImplTest {
+class DragonBallCharactersAdapterTest {
 
     @Inject
-    DragonBallCharactersAdapterImpl dragonBallCharactersAdapter;
+    DragonBallCharactersAdapter dragonBallCharactersAdapter;
 
     // Con @InjectMock, Quarkus reemplaza el RestClientConfig real por un mock.
     // Esto evita que se haga una llamada HTTP real durante el test.
