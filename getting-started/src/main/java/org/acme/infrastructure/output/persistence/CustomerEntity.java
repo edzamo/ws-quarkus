@@ -27,7 +27,7 @@ public class CustomerEntity extends PanacheEntityBase {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_customer")
-    private String id;
+    private int id;
 
     @Column(name = "name", nullable = false)
     private String name;

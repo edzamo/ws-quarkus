@@ -1,7 +1,7 @@
 package org.acme.domain;
 
 public record Customer(
-    String id,
+    int id,
     String name,
     String address,
     String email,

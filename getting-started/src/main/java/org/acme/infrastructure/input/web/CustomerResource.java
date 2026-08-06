@@ -6,7 +6,6 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.Response;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,8 +24,9 @@ private final CustomerInputPort customerInputPort;
   @Path("/getCustomer")
   @Produces(APPLICATION_JSON)
   public List<CustomerDto> getAllCustomer(){
-    log.info("controller", customerInputPort.getAllCustomer());
-  return customerInputPort.getAllCustomer()
+    List<Customer> customers = customerInputPort.getAllCustomer();
+    log.info("controller {}", customers);
+    return customers
       .stream()
       .map(customer -> new CustomerDto(
           customer.name(),
